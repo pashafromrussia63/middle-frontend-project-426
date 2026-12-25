@@ -1,7 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 
-import Sentry from "@sentry/react";
+import * as Sentry from "@sentry/react";
 
 if (import.meta.env.VITE_SENTRY_DSN) {
   Sentry.init({
