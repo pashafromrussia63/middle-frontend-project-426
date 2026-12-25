@@ -6,6 +6,7 @@ import fs from "node:fs";
 import { runMigrations } from "./migrate.js";
 import { seedCatalog } from "./seed.js";
 import { pool } from "./db.js";
+import * as Sentry from "@sentry/node";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(__dirname, "public");
