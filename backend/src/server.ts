@@ -2,6 +2,7 @@ import Fastify from "fastify";
 import fastifyStatic from "@fastify/static";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import fs from "node:fs";
 import { runMigrations } from "./migrate.js";
 import { seedCatalog } from "./seed.js";
 import { pool } from "./db.js";
@@ -20,16 +21,20 @@ app.get("/api/products", async () => {
   return rows;
 });
 
-await app.register(fastifyStatic, {
-  root: PUBLIC_DIR,
-  wildcard: false,
-});
+if (fs.existsSync(PUBLIC_DIR)) {
+  await app.register(fastifyStatic, {
+    root: PUBLIC_DIR,
+    wildcard: false,
+  });
+}
 
 app.setNotFoundHandler((request, reply) => {
   if (request.url.startsWith("/api")) {
     reply.code(404).send({ error: "Not found" });
-  } else {
+  } else if (fs.existsSync(path.join(PUBLIC_DIR, "index.html"))) {
     reply.sendFile("index.html");
+  } else {
+    reply.code(404).send({ error: "Not found" });
   }
 });
 
