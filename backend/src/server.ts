@@ -15,6 +15,7 @@ const app = Fastify({ logger: true });
 app.get("/api/health", async () => ({ status: "ok" }));
 
 app.get("/api/products", async () => {
+  Sentry.captureMessage("Backend Sentry test message");
   const { rows } = await pool.query(
     "SELECT id, slug, name, price FROM products ORDER BY id"
   );
