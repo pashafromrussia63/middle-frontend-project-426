@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS products (
+  id    SERIAL PRIMARY KEY,
+  slug  TEXT UNIQUE NOT NULL,
+  name  TEXT NOT NULL,
+  price INTEGER NOT NULL
+);
