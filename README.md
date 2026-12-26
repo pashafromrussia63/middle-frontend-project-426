@@ -2,6 +2,22 @@
 
 [![hexlet-check](https://github.com/pashafromrussia63/middle-frontend-project-426/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/pashafromrussia63/middle-frontend-project-426/actions)
 
+## Прод
+
+- URL: https://middle-frontend-project-426-quwh.onrender.com
+
+## Мониторинг
+
+Ошибка бэкенда в Sentry:
+
+![Backend Sentry event](docs/sentry-backend.png)
+
+Ошибка фронтенда в Sentry:
+
+![Frontend Sentry event](docs/sentry-frontend.png)
+
+## Описание
+
 Разработайте интернет-магазин комплектующих для ПК целиком на TypeScript.
 Фронтенд пишете на любом TS-фреймворке (React, Vue, Svelte, Angular, Solid и др.).
 Готового API здесь нет, поэтому сервер под свой интерфейс вы поднимаете сами,

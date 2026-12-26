@@ -23,10 +23,6 @@ app.get("/api/products", async () => {
   return rows;
 });
 
-app.get("/api/sentry-test", async () => {
-    throw new Error("Backend Sentry Test Error 12345");
-});
-
 if (fs.existsSync(PUBLIC_DIR)) {
   await app.register(fastifyStatic, {
     root: PUBLIC_DIR,
