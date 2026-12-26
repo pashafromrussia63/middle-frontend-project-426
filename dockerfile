@@ -26,4 +26,4 @@ COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/backend/dist ./backend/dist
 
 EXPOSE 3000
-CMD ["node", "backend/dist/server.js"]
+CMD ["node", "--import", "./backend/dist/instrument.js", "backend/dist/server.js"]
