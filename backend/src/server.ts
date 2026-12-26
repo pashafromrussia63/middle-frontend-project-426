@@ -13,11 +13,10 @@ const PUBLIC_DIR = path.join(__dirname, "public");
 
 const app = Fastify({ logger: true });
 
-app.get("/api/sentry-test", async () => {
-  throw new Error("Backend Sentry Test Error 12345");
-});
+app.get("/api/health", async () => ({ status: "ok" }));
 
 app.get("/api/products", async () => {
+  Sentry.captureMessage("Backend Sentry test message");
   const { rows } = await pool.query(
     "SELECT id, slug, name, price FROM products ORDER BY id"
   );
