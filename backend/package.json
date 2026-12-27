@@ -3,7 +3,7 @@
     "type": "module",
     "scripts": {
         "dev": "tsx watch src/server.ts",
-        "build": "tsc && node -e \"require('fs').cpSync('src/migrations','dist/migrations',{recursive:true})\"",
+        "build": "tsc && cp -r src/migrations dist/migrations",
         "start": "node --import ./dist/instrument.js dist/server.js"
     },
     "dependencies": {
