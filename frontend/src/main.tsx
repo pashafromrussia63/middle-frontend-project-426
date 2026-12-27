@@ -8,14 +8,9 @@ Sentry.init({
 });
 
 function App() {
-  const triggerError = () => {
-    throw new Error("Frontend Sentry Test Error 12345");
-  };
-
   return (
     <div>
-      <h1>Sentry Test App</h1>
-      <button onClick={triggerError}>Trigger Frontend Error</button>
+        <h1>Hello, World!</h1>
     </div>
   );
 }
