@@ -48,7 +48,12 @@ export function setAuthCookie(reply: FastifyReply, token: string): void {
 }
 
 export function clearAuthCookie(reply: FastifyReply): void {
-  reply.clearCookie(AUTH_COOKIE, { path: "/" });
+  reply.clearCookie(AUTH_COOKIE, {
+    path: "/",
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+  });
 }
 
 function readToken(req: FastifyRequest): string | null {

@@ -19,7 +19,11 @@ function Nav() {
       {user && (
         <>
           <Link data-testid="nav-account" to="/account">Личный кабинет</Link>{" "}
-          <button data-testid="nav-signout" type="button" onClick={() => { void signout(); }}>
+          <button
+            data-testid="nav-signout"
+            type="button"
+            onClick={async () => { await signout(); }}
+          >
             Выйти
           </button>
         </>

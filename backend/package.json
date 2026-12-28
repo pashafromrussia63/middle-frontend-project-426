@@ -3,7 +3,7 @@
     "type": "module",
     "scripts": {
       "dev": "tsx watch src/server.ts",
-      "build": "tsc && cp -r src/migrations dist/migrations",
+      "build": "tsc && rm -rf dist/migrations && cp -r src/migrations dist/migrations",
       "start": "node --import ./dist/instrument.js dist/server.js"
     },
     "dependencies": {
