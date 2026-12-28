@@ -1,22 +1,22 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
 import * as Sentry from "@sentry/react";
+import { AuthProvider } from "./auth";
+import { App } from "./App";
 
 Sentry.init({
   dsn: import.meta.env.VITE_SENTRY_DSN,
   environment: "production",
+  debug: false,
 });
-
-function App() {
-  return (
-    <div>
-        <h1>Hello, World!</h1>
-    </div>
-  );
-}
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
-    <App />
-  </React.StrictMode>
+    <BrowserRouter>
+      <AuthProvider>
+        <App />
+      </AuthProvider>
+    </BrowserRouter>
+  </React.StrictMode>,
 );

@@ -1,39 +1,15 @@
-import { makeApi, Zodios, type ZodiosOptions } from "@zodios/core";
 import { z } from "zod";
 
-const HealthResponse = z.object({ status: z.string() }).passthrough();
-const ApiError = z
-  .object({
-    code: z.string(),
-    message: z.string(),
-    details: z.record(z.string()).optional(),
-  })
-  .passthrough();
+export const SignupRequest = z.object({
+  email: z.string().email(),
+  password: z.string().min(8),
+});
 
-export const schemas = {
-  HealthResponse,
-  ApiError,
-};
+export type SignupRequest = z.infer<typeof SignupRequest>;
 
-const endpoints = makeApi([
-  {
-    method: "get",
-    path: "/api/health",
-    alias: "health",
-    requestFormat: "json",
-    response: z.object({ status: z.string() }).passthrough(),
-    errors: [
-      {
-        status: 500,
-        description: `Server error`,
-        schema: ApiError,
-      },
-    ],
-  },
-]);
+export const SigninRequest = z.object({
+  email: z.string().email(),
+  password: z.string(),
+});
 
-export const api = new Zodios(endpoints);
-
-export function createApiClient(baseUrl: string, options?: ZodiosOptions) {
-  return new Zodios(baseUrl, endpoints, options);
-}
+export type SigninRequest = z.infer<typeof SigninRequest>;

@@ -32,6 +32,76 @@ model ErrorResponse {
   @statusCode statusCode: 500;
 }
 
+@error
+model ValidationError {
+  ...ApiError;
+  @statusCode statusCode: 400;
+}
+
+@error
+model UnauthorizedError {
+  ...ApiError;
+  @statusCode statusCode: 401;
+}
+
+@error
+model ConflictError {
+  ...ApiError;
+  @statusCode statusCode: 409;
+}
+
+model User {
+  id: string;
+  email: string;
+  createdAt: utcDateTime;
+}
+
+model SignupRequest {
+  @format("email")
+  email: string;
+
+  @minLength(8)
+  password: string;
+}
+
+model SigninRequest {
+  @format("email")
+  email: string;
+
+  password: string;
+}
+
+model AuthResponse {
+  user: User;
+}
+
+model OkResponse {
+  ok: true;
+}
+
 @route("/api/health")
 @get
 op health(): HealthResponse | ErrorResponse;
+
+@route("/api/auth")
+namespace Auth {
+  @route("/signup")
+  @post
+  op signup(
+    @body body: SignupRequest,
+  ): AuthResponse | ValidationError | ConflictError | ErrorResponse;
+
+  @route("/signin")
+  @post
+  op signin(
+    @body body: SigninRequest,
+  ): AuthResponse | ValidationError | UnauthorizedError | ErrorResponse;
+
+  @route("/signout")
+  @post
+  op signout(): OkResponse | ErrorResponse;
+
+  @route("/me")
+  @get
+  op me(): AuthResponse | UnauthorizedError | ErrorResponse;
+}

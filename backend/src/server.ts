@@ -1,27 +1,31 @@
 import Fastify from "fastify";
 import fastifyStatic from "@fastify/static";
+import fastifyCookie from "@fastify/cookie";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 import fs from "node:fs";
+import { fileURLToPath } from "node:url";
 import { runMigrations } from "./migrate.js";
 import { seedCatalog } from "./seed.js";
 import { pool } from "./db.js";
-import * as Sentry from "@sentry/node";
+import { registerAuthRoutes } from "./routes/auth.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(__dirname, "public");
 
 const app = Fastify({ logger: true });
 
+await app.register(fastifyCookie);
+
 app.get("/api/health", async () => ({ status: "ok" }));
 
 app.get("/api/products", async () => {
-  Sentry.captureMessage("Backend Sentry test message");
   const { rows } = await pool.query(
-    "SELECT id, slug, name, price FROM products ORDER BY id"
+    "SELECT id, slug, name, price FROM products ORDER BY id",
   );
   return rows;
 });
+
+await registerAuthRoutes(app);
 
 if (fs.existsSync(PUBLIC_DIR)) {
   await app.register(fastifyStatic, {
@@ -32,11 +36,11 @@ if (fs.existsSync(PUBLIC_DIR)) {
 
 app.setNotFoundHandler((request, reply) => {
   if (request.url.startsWith("/api")) {
-    reply.code(404).send({ error: "Not found" });
+    reply.code(404).send({ code: "not_found", message: "Not found" });
   } else if (fs.existsSync(path.join(PUBLIC_DIR, "index.html"))) {
     reply.sendFile("index.html");
   } else {
-    reply.code(404).send({ error: "Not found" });
+    reply.code(404).send({ code: "not_found", message: "Not found" });
   }
 });
 

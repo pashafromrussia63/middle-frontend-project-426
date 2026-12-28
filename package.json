@@ -1,31 +1,22 @@
 {
     "name": "app",
     "private": true,
-    "workspaces": [
-        "backend",
-        "frontend"
-    ],
+    "workspaces": ["backend", "frontend"],
     "scripts": {
-        "build": "npm run build --workspace=backend && npm run build --workspace=frontend",
-        "dev:backend": "npm run dev --workspace=backend",
-        "dev:frontend": "npm run dev --workspace=frontend",
-        "test:e2e": "playwright test",
-        "spec:build": "tsp compile spec",
-        "spec:types": "openapi-typescript openapi.yaml -o frontend/src/api-types.ts",
-        "spec:schemas": "openapi-zod-client openapi.yaml -o backend/src/schemas.ts",
-        "spec": "npm run spec:build && npm run spec:types && npm run spec:schemas"
+      "build": "npm run build --workspace=backend && npm run build --workspace=frontend",
+      "dev:backend": "npm run dev --workspace=backend",
+      "dev:frontend": "npm run dev --workspace=frontend",
+      "test:e2e": "playwright test",
+      "spec:build": "tsp compile spec",
+      "spec:types": "openapi-typescript openapi.yaml -o frontend/src/api-types.ts",
+      "spec": "npm run spec:build && npm run spec:types"
     },
     "devDependencies": {
-        "@playwright/test": "^1.66.1",
-        "@typespec/compiler": "^1.19.0",
-        "@typespec/http": "^1.19.0",
-        "@typespec/openapi": "^1.19.0",
-        "@typespec/openapi3": "^1.19.0",
-        "@vitejs/plugin-react": "^6.3.1",
-        "openapi-typescript": "^7.13.0",
-        "openapi-zod-client": "^1.18.3"
-    },
-    "dependencies": {
-        "@sentry/node": "^11.29.0"
+      "@playwright/test": "^1.48.0",
+      "@typespec/compiler": "^1.19.0",
+      "@typespec/http": "^1.19.0",
+      "@typespec/openapi": "^1.19.0",
+      "@typespec/openapi3": "^1.19.0",
+      "openapi-typescript": "^7.13.0"
     }
 }
