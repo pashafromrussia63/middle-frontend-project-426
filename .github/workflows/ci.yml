@@ -36,11 +36,16 @@ jobs:
 
       - run: npm ci
 
+      - name: Install TypeSpec packages locally
+        run: |
+          rm -rf node_modules/@typespec node_modules/.bin/tsp node_modules/.bin/openapi-typescript
+          npm install --no-save @typespec/compiler@1.19.0 @typespec/http@1.19.0 @typespec/openapi@1.19.0 @typespec/openapi3@1.19.0 openapi-typescript@7.13.0
+          ls -la node_modules/.bin/tsp node_modules/@typespec
+
       - name: Regenerate contract artifacts
         run: |
-          npm i -g @typespec/compiler@1.19.0 @typespec/http@1.19.0 @typespec/openapi@1.19.0 @typespec/openapi3@1.19.0 openapi-typescript@7.13.0
-          tsp compile spec
-          openapi-typescript openapi.yaml -o frontend/src/api-types.ts
+          ./node_modules/.bin/tsp compile spec
+          ./node_modules/.bin/openapi-typescript openapi.yaml -o frontend/src/api-types.ts
 
       - name: Fail if generated files drifted
         run: |
