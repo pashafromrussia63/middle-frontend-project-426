@@ -36,9 +36,12 @@ jobs:
 
       - run: npm ci
 
-      - name: Ensure root devDependencies are installed
+      - name: Ensure TypeSpec binaries are installed
         run: |
-          npm ls @typespec/compiler || npm install --no-save @typespec/compiler @typespec/http @typespec/openapi @typespec/openapi3 openapi-typescript
+          if [ ! -x ./node_modules/.bin/tsp ]; then
+            npm install --no-save @typespec/compiler @typespec/http @typespec/openapi @typespec/openapi3 openapi-typescript
+          fi
+          ls -la ./node_modules/.bin/tsp ./node_modules/.bin/openapi-typescript
 
       - name: Regenerate contract artifacts
         run: |
@@ -47,7 +50,7 @@ jobs:
 
       - name: Fail if generated files drifted
         run: |
-            git diff --exit-code openapi.yaml frontend/src/api-types.ts
+          git diff --exit-code openapi.yaml frontend/src/api-types.ts
 
       - run: npm run build
 
