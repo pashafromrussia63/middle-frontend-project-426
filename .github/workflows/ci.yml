@@ -31,17 +31,10 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - run: npm ci
-
-      - name: Ensure TypeSpec binaries are installed
-        run: |
-          if [ ! -x ./node_modules/.bin/tsp ]; then
-            npm install --no-save @typespec/compiler @typespec/http @typespec/openapi @typespec/openapi3 openapi-typescript
-          fi
-          ls -la ./node_modules/.bin/tsp ./node_modules/.bin/openapi-typescript
 
       - name: Regenerate contract artifacts
         run: |
