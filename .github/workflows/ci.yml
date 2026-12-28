@@ -24,7 +24,6 @@ jobs:
     env:
       DATABASE_URL: postgres://app:app@localhost:5432/app
       PORT: 3000
-      NODE_ENV: production
       JWT_SECRET: ci-secret-change-me
     steps:
       - uses: actions/checkout@v4
@@ -32,31 +31,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: npm
 
-      - name: Install dependencies
-        run: npm install
+      - run: npm ci
 
-      - name: Install build tools globally
-        run: |
-          npm install -g typescript vite @vitejs/plugin-react
-          which tsc vite
-          tsc --version
-          vite --version
-
-      - name: Build backend
-        run: |
-          cd backend
-          tsc
-          cp -r src/migrations dist/migrations
-
-      - name: Build frontend
-        run: |
-          cd frontend
-          vite build
+      - run: npm run build
 
       - name: Start backend
         run: |
-          node --import ./backend/dist/instrument.js backend/dist/server.js &
+          NODE_ENV=test node --import ./backend/dist/instrument.js backend/dist/server.js &
           echo $! > backend.pid
 
       - name: Wait for health check
