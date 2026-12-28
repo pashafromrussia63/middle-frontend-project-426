@@ -4,29 +4,6 @@ info:
   version: 1.0.0
 tags: []
 paths:
-  /api/account:
-    get:
-      operationId: account
-      parameters: []
-      responses:
-        '200':
-          description: The request has succeeded.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/AuthResponse'
-        '401':
-          description: Access is unauthorized.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ApiError'
-        '500':
-          description: Server error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ApiError'
   /api/auth/me:
     get:
       operationId: Auth_me
