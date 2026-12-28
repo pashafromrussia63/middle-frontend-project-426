@@ -37,7 +37,9 @@ jobs:
       - run: npm ci
 
       - name: Regenerate contract artifacts
-        run: npm run spec
+        run: |
+          ./node_modules/.bin/tsp compile spec
+          ./node_modules/.bin/openapi-typescript openapi.yaml -o frontend/src/api-types.ts
 
       - name: Fail if generated files drifted
         run: |
