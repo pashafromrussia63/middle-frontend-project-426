@@ -38,8 +38,11 @@ jobs:
 
       - name: Regenerate contract artifacts
         run: |
-          ./node_modules/.bin/tsp compile spec
-          ./node_modules/.bin/openapi-typescript openapi.yaml -o frontend/src/api-types.ts
+            find . -name tsp -type f 2>/dev/null
+            ls -la node_modules/.bin/ | head -30
+            npm ls @typespec/compiler
+            ./node_modules/.bin/tsp compile spec
+            ./node_modules/.bin/openapi-typescript openapi.yaml -o frontend/src/api-types.ts
 
       - name: Fail if generated files drifted
         run: |
