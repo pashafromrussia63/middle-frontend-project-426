@@ -66,6 +66,19 @@ const PRODUCTS = [
   { slug: "ram-18", category: "ram", name: "Crucial 16 GB DDR4", description: "2x8 GB, 3200 MHz", price: 4000, imageUrl: null, available: true },
 ];
 
+const PROMO_BLOCKS: { slug: string; title: string; text: string }[] = [
+  {
+    slug: "cpu-1",
+    title: "Intel Core i3-12100F — старт без переплат",
+    text: "4 ядра и 8 потоков для офисных задач и лёгких игр.",
+  },
+  {
+    slug: "gpu-7",
+    title: "NVIDIA GeForce RTX 4090 — максимум возможностей",
+    text: "24 GB GDDR6X для 4K-гейминга и работы с графикой.",
+  },
+];
+
 export async function seedCatalog(): Promise<void> {
   for (const c of CATEGORIES) {
     await pool.query(
@@ -94,6 +107,20 @@ export async function seedCatalog(): Promise<void> {
          available = EXCLUDED.available,
          category_id = EXCLUDED.category_id`,
       [p.slug, p.name, p.description, p.price, p.imageUrl, p.available, categoryId],
+    );
+  }
+
+  for (const block of PROMO_BLOCKS) {
+    const { rows } = await pool.query<{ id: number }>(
+      "SELECT id FROM products WHERE slug = $1 AND available = true",
+      [block.slug],
+    );
+    if (!rows.length) continue;
+    await pool.query(
+      `INSERT INTO promo_blocks (title, text, product_id)
+       VALUES ($1, $2, $3)
+       ON CONFLICT (product_id) DO NOTHING`,
+      [block.title, block.text, rows[0].id],
     );
   }
 }

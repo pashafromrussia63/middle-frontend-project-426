@@ -9,6 +9,7 @@ import { seedCatalog } from "./seed.js";
 import { pool } from "./db.js";
 import { registerAuthRoutes } from "./routes/auth.js";
 import { registerCatalogRoutes } from "./routes/catalog.js";
+import { registerPromoRoutes } from "./routes/promo.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(__dirname, "public");
@@ -19,8 +20,27 @@ await app.register(fastifyCookie);
 
 app.get("/api/health", async () => ({ status: "ok" }));
 
+app.get("/api/products", async () => {
+  const { rows } = await pool.query(
+    "SELECT id, slug, name, price, description, available, image_url FROM products ORDER BY id",
+  );
+  return rows;
+});
+
+app.get<{ Params: { slug: string } }>("/api/products/:slug", async (req, reply) => {
+  const { rows } = await pool.query(
+    "SELECT id, slug, name, price, description, available, image_url FROM products WHERE slug = $1",
+    [req.params.slug],
+  );
+  if (!rows.length) {
+    return reply.code(404).send({ code: "not_found", message: "Товар не найден" });
+  }
+  return rows[0];
+});
+
 await registerAuthRoutes(app);
 await registerCatalogRoutes(app);
+await registerPromoRoutes(app);
 
 if (fs.existsSync(PUBLIC_DIR)) {
   await app.register(fastifyStatic, {

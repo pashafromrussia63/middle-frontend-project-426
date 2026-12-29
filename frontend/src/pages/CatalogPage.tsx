@@ -39,7 +39,6 @@ export function CatalogPage() {
     [searchParams, setSearchParams],
   );
 
-  // Debounced search → URL (300ms after last keystroke).
   const searchDebounce = useRef<number | null>(null);
   useEffect(() => {
     if (search === urlSearch) return;
@@ -50,12 +49,10 @@ export function CatalogPage() {
     return () => {
       if (searchDebounce.current !== null) window.clearTimeout(searchDebounce.current);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [search]);
 
   const queryKey = searchParams.toString();
 
-  // Fetch on URL change; cancel stale request.
   useEffect(() => {
     const params = new URLSearchParams(searchParams);
     params.set("page", searchParams.get("page") ?? "1");
@@ -69,7 +66,6 @@ export function CatalogPage() {
         setError(err instanceof Error ? err.message : "Ошибка загрузки");
       });
     return () => controller.abort();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [queryKey]);
 
   const categories = data?.categories ?? [];

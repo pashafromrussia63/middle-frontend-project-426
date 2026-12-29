@@ -4,7 +4,9 @@ import { RequireAuth } from "./RequireAuth";
 import { SignupPage } from "./pages/SignupPage";
 import { SigninPage } from "./pages/SigninPage";
 import { AccountPage } from "./pages/AccountPage";
+import { HomePage } from "./pages/HomePage";
 import { CatalogPage } from "./pages/CatalogPage";
+import { ProductPage } from "./pages/ProductPage";
 
 function Nav() {
   const { user, signout } = useAuth();
@@ -34,14 +36,6 @@ function Nav() {
   );
 }
 
-function HomePage() {
-  return (
-    <main>
-      <h1>Магазин</h1>
-    </main>
-  );
-}
-
 export function App() {
   return (
     <>
@@ -49,6 +43,7 @@ export function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/catalog" element={<CatalogPage />} />
+        <Route path="/product/:slug" element={<ProductPage />} />
         <Route path="/signup" element={<SignupPage />} />
         <Route path="/signin" element={<SigninPage />} />
         <Route path="/account" element={<RequireAuth><AccountPage /></RequireAuth>} />

@@ -131,6 +131,23 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ApiError'
+  /api/promo-blocks:
+    get:
+      operationId: promoBlocks
+      parameters: []
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PromoBlockList'
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
 components:
   schemas:
     ApiError:
@@ -178,6 +195,50 @@ components:
           type: boolean
           enum:
             - true
+    PromoBlock:
+      type: object
+      required:
+        - id
+        - title
+        - text
+        - product
+      properties:
+        id:
+          type: integer
+          format: int32
+        title:
+          type: string
+        text:
+          type: string
+        product:
+          $ref: '#/components/schemas/PromoProduct'
+    PromoBlockList:
+      type: object
+      required:
+        - items
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/PromoBlock'
+    PromoProduct:
+      type: object
+      required:
+        - id
+        - slug
+        - name
+        - price
+      properties:
+        id:
+          type: integer
+          format: int32
+        slug:
+          type: string
+        name:
+          type: string
+        price:
+          type: integer
+          format: int32
     SigninRequest:
       type: object
       required:
