@@ -105,3 +105,50 @@ namespace Auth {
   @get
   op me(): AuthResponse | UnauthorizedError | ErrorResponse;
 }
+
+@route("/api/account")
+@get
+op account(): AuthResponse | UnauthorizedError | ErrorResponse;
+
+model Category {
+  id: string;
+  slug: string;
+  name: string;
+}
+
+model Product {
+  id: string;
+  slug: string;
+  name: string;
+  description: string;
+  price: int32;
+  imageUrl: string | null;
+  available: boolean;
+  categoryId: string;
+  categorySlug: string;
+}
+
+model CatalogResponse {
+  items: Product[];
+  total: int32;
+  page: int32;
+  pageSize: int32;
+  totalPages: int32;
+  categories: Category[];
+}
+
+@route("/api/catalog")
+@get
+op catalog(
+  @query category?: string,
+  @query priceMin?: int32,
+  @query priceMax?: int32,
+  @query available?: boolean,
+  @query search?: string,
+  @query page?: int32,
+  @query pageSize?: int32,
+): CatalogResponse | ValidationError | ErrorResponse;
+
+@route("/api/categories")
+@get
+op categories(): Category[] | ErrorResponse;

@@ -4,12 +4,14 @@ import { RequireAuth } from "./RequireAuth";
 import { SignupPage } from "./pages/SignupPage";
 import { SigninPage } from "./pages/SigninPage";
 import { AccountPage } from "./pages/AccountPage";
+import { CatalogPage } from "./pages/CatalogPage";
 
 function Nav() {
   const { user, signout } = useAuth();
   return (
     <nav>
       <Link to="/">Главная</Link>{" "}
+      <Link data-testid="nav-catalog" to="/catalog">Каталог</Link>{" "}
       {!user && (
         <>
           <Link data-testid="nav-signup" to="/signup">Регистрация</Link>{" "}
@@ -46,6 +48,7 @@ export function App() {
       <Nav />
       <Routes>
         <Route path="/" element={<HomePage />} />
+        <Route path="/catalog" element={<CatalogPage />} />
         <Route path="/signup" element={<SignupPage />} />
         <Route path="/signin" element={<SigninPage />} />
         <Route path="/account" element={<RequireAuth><AccountPage /></RequireAuth>} />
