@@ -4,7 +4,7 @@
 
 ## Прод
 
-- URL: https://middle-frontend-project-426-quwh.onrender.com
+https://middle-frontend-project-426-quwh.onrender.com
 
 ## Мониторинг
 
@@ -16,23 +16,20 @@
 
 ![Frontend Sentry event](docs/sentry-frontend.png)
 
-## Описание
+## О проекте
 
-Разработайте интернет-магазин комплектующих для ПК целиком на TypeScript.
-Фронтенд пишете на любом TS-фреймворке (React, Vue, Svelte, Angular, Solid и др.).
-Готового API здесь нет, поэтому сервер под свой интерфейс вы поднимаете сами,
-а фреймворк для него и работу с базой выбираете на свой вкус. Спроектируйте API
-через TypeSpec → OpenAPI, реализуйте регистрацию и авторизацию, главную
-с промо-блоками, каталог с фильтрами и пагинацией, корзину, оформление заказа
-и личный кабинет с историей заказов. Приложение деплоится в прод с третьего шага
-и развивается под собственными браузерными тестами.
+Учебный интернет-магазин комплектующих для ПК. Реализованы регистрация и авторизация, главная с промо-блоками, каталог с фильтрами и пагинацией, карточка товара, корзина на `localStorage`, оформление заказа и личный кабинет с историей заказов.
 
-Учебный проект Хекслета: https://ru.hexlet.io/programs/middle-frontend
-Как это должно работать: https://files.hexlet.app/a/qf7bsq
+API спроектирован через TypeSpec → OpenAPI; из контракта генерируются Zod-схемы бэкенда и типы фронтенда. Приложение собирается в Docker-образ и деплоится на Render.
 
 ## Стек
 
-- JavaScript
+- TypeScript
+- Бэкенд: Fastify, PostgreSQL, Zod, Sentry
+- Фронтенд: React, Vite, React Router, Sentry
+- Контракт: TypeSpec, OpenAPI
+- Тесты: Playwright (E2E)
+- Деплой: Docker, Render
 
 ## Установка
 
@@ -43,26 +40,31 @@ npm ci
 docker compose up -d
 ```
 
-База: `DATABASE_URL=postgres://app:app@localhost:5432/app`.
-
-## Использование
+## Запуск
 
 ```bash
-npm run dev:backend
-npm run dev:frontend
+export DATABASE_URL=postgres://app:app@localhost:5432/app
+export JWT_SECRET=dev-secret-change-me
+
+npm run dev:backend   # http://localhost:3000
+npm run dev:frontend  # http://localhost:5173
 ```
 
-Фронтенд: http://localhost:5173. API проксируется на http://localhost:3000.
+## Контракт API
 
----
+Из `spec/main.tsp` (TypeSpec) генерируются:
 
-<details>
-<summary>Автоматические тесты Хекслета</summary>
+- `openapi.yaml` - спецификация OpenAPI
+- `frontend/src/api-types.ts` - типы фронтенда
+- `backend/src/schemas.ts` - Zod-схемы бэкенда
 
-Тесты запускаются на каждый коммит. За запуск отвечает файл `.github/workflows/hexlet-check.yml` — не удаляйте и не переименовывайте ни его, ни репозиторий.
+```bash
+npm run spec
+```
 
-</details>
+## Тесты
 
-## О Хекслете
+```bash
+npm run test:e2e
+```
 
-[Хекслет](https://ru.hexlet.io/) — школа программирования: авторские программы обучения с практикой, поддержкой наставников и реальными проектами, которые остаются в резюме. Этот репозиторий — один из таких проектов.
