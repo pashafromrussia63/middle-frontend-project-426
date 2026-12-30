@@ -9,7 +9,6 @@ import "./index.css";
 Sentry.init({
   dsn: import.meta.env.VITE_SENTRY_DSN,
   environment: "production",
-  debug: false,
 });
 
 ReactDOM.createRoot(document.getElementById("root")!).render(

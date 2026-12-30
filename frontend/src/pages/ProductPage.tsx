@@ -35,7 +35,7 @@ export function ProductPage() {
     const available = product.available !== false;
 
     return (
-        <main data-testid="product-page">
+        <main className="product" data-testid="product-page">
             <h1 data-testid="product-name">{product.name}</h1>
             {product.image_url ? (
                 <img src={product.image_url} alt={product.name} />
@@ -50,6 +50,7 @@ export function ProductPage() {
                 {available ? "В наличии" : "Нет в наличии"}
             </p>
             <button
+                className="button"
                 data-testid="product-add-to-cart"
                 type="button"
                 disabled={!available}

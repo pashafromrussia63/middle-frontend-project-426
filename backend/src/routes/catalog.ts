@@ -35,13 +35,6 @@ function toProduct(row: ProductRow) {
 }
 
 export async function registerCatalogRoutes(app: FastifyInstance): Promise<void> {
-  app.get("/api/categories", async (_req, reply) => {
-    const { rows } = await pool.query<CategoryRow>(
-      "SELECT id, slug, name FROM categories ORDER BY name",
-    );
-    return reply.code(200).send(rows);
-  });
-
   app.get("/api/catalog", async (req, reply) => {
     const parsed = CatalogQuery.safeParse(req.query);
     if (!parsed.success) {

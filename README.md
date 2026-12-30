@@ -36,16 +36,23 @@
 
 ## Установка
 
-<!-- Опишите установку: клонирование, зависимости, переменные окружения -->
-
 ```bash
 git clone https://github.com/pashafromrussia63/middle-frontend-project-426.git
 cd middle-frontend-project-426
+npm ci
+docker compose up -d
 ```
+
+База: `DATABASE_URL=postgres://app:app@localhost:5432/app`.
 
 ## Использование
 
-<!-- Добавьте примеры запуска и запись asciinema — именно это смотрит работодатель -->
+```bash
+npm run dev:backend
+npm run dev:frontend
+```
+
+Фронтенд: http://localhost:5173. API проксируется на http://localhost:3000.
 
 ---
 

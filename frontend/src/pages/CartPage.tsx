@@ -29,7 +29,7 @@ export function CartPage() {
 
     if (cart.length === 0) {
         return (
-        <main data-testid="cart-empty">
+        <main className="cart-empty" data-testid="cart-empty">
             <h1>Корзина</h1>
             <p>Корзина пуста.</p>
             <Link to="/catalog">Перейти в каталог</Link>
@@ -49,12 +49,13 @@ export function CartPage() {
                 {cart.map((entry) => {
                     const p = byId.get(entry.productId);
                     return (
-                        <li key={entry.productId} data-testid="cart-item">
+                        <li key={entry.productId} className="cart-line" data-testid="cart-item">
                             {p ? (
                                 <>
                                 <Link to={`/product/${p.slug}`}>{p.name}</Link>
                                 <span>{p.price} ₽</span>
                                 <input
+                                    className="cart-qty"
                                     data-testid="cart-item-qty"
                                     type="number"
                                     min={1}
@@ -73,6 +74,7 @@ export function CartPage() {
                                 <span>Товар недоступен</span>
                             )}
                             <button
+                                className="cart-remove"
                                 data-testid="cart-item-remove"
                                 type="button"
                                 onClick={() => {
@@ -87,8 +89,8 @@ export function CartPage() {
                     );
                 })}
             </ul>
-            <p data-testid="cart-total">Итого: {total} ₽</p>
-            <Link data-testid="cart-checkout" to="/checkout">Оформить заказ</Link>
+            <p className="cart-total" data-testid="cart-total">Итого: {total} ₽</p>
+            <Link className="button" data-testid="cart-checkout" to="/checkout">Оформить заказ</Link>
         </main>
     );
 }

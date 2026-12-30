@@ -39,11 +39,11 @@ test("фильтр по цене меняет состав выдачи", async 
     await page.goto("/catalog");
     await page.getByTestId("filter-price-min").fill("50000");
     await expect(page).toHaveURL(/priceMin=50000/);
-    const prices = await page.getByTestId("catalog-item-price").allTextContents();
-    for (const text of prices) {
-        const num = Number(text.replace(/\D/g, ""));
-        expect(num).toBeGreaterThanOrEqual(50000);
-    }
+    await expect.poll(async () => {
+        const prices = await page.getByTestId("catalog-item-price").allTextContents();
+        if (prices.length === 0) return false;
+        return prices.every((text) => Number(text.replace(/\D/g, "")) >= 50000);
+    }).toBe(true);
 });
 
 test("сброс фильтров возвращает полный список", async ({ page }) => {

@@ -40,7 +40,7 @@ export function HomePage() {
   return (
     <main>
       <h1>Магазин</h1>
-      <p>Добро пожаловать! Здесь вы найдёте товары на любой вкус.</p>
+      <p>Комплектующие для ПК.</p>
       <p>
         <Link to="/catalog">Перейти в каталог</Link>
       </p>
@@ -50,10 +50,11 @@ export function HomePage() {
       ) : promos.length === 0 ? (
         <p>Сейчас нет активных предложений.</p>
       ) : (
-        <section data-testid="home-promo">
+        <section className="promo" data-testid="home-promo">
           {promos.map((p) => (
             <Link
               key={p.id}
+              className="promo-card"
               data-testid="home-promo-item"
               to={`/product/${p.product.slug}`}
             >

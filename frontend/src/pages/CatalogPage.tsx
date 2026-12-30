@@ -185,6 +185,7 @@ export function CatalogPage() {
                   )}
                   <h2>
                     <Link
+                      className="catalog-item-name"
                       data-testid="catalog-item-name"
                       to={`/product/${p.slug}`}
                     >
@@ -192,8 +193,9 @@ export function CatalogPage() {
                     </Link>
                   </h2>
                   <p className="catalog-item-description">{p.description}</p>
-                  <p data-testid="catalog-item-price">{p.price} ₽</p>
+                  <p className="catalog-item-price" data-testid="catalog-item-price">{p.price} ₽</p>
                   <p
+                    className="catalog-item-availability"
                     data-testid="catalog-item-availability"
                     data-available={p.available ? "true" : "false"}
                   >

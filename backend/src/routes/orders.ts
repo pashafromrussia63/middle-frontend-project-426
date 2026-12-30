@@ -71,15 +71,7 @@ export async function registerOrderRoutes(app: FastifyInstance): Promise<void> {
             return reply.code(400).send({
                 code: "validation_error",
                 message: "Адрес обязателен при доставке",
-                details: { address: "required" },
-            });
-        }
-
-        if (items.length === 0) {
-            return reply.code(400).send({
-                code: "validation_error",
-                message: "Корзина пуста",
-                details: { items: "empty" },
+                details: { address: "Укажите адрес" },
             });
         }
 

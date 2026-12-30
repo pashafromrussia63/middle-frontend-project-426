@@ -5,14 +5,10 @@ export const SignupRequest = z.object({
     password: z.string().min(8),
 });
 
-export type SignupRequest = z.infer<typeof SignupRequest>;
-
 export const SigninRequest = z.object({
     email: z.string().email(),
     password: z.string(),
 });
-
-export type SigninRequest = z.infer<typeof SigninRequest>;
 
 export const CatalogQuery = z.object({
     category: z.string().optional(),
@@ -26,8 +22,6 @@ export const CatalogQuery = z.object({
     page: z.coerce.number().int().min(1).default(1),
     pageSize: z.coerce.number().int().min(1).max(50).default(12),
 });
-
-export type CatalogQuery = z.infer<typeof CatalogQuery>;
 
 export const OrderInput = z.object({
     deliveryMethod: z.enum(["delivery", "pickup"]),
@@ -43,5 +37,3 @@ export const OrderInput = z.object({
         )
         .min(1),
 });
-
-export type OrderInput = z.infer<typeof OrderInput>;
