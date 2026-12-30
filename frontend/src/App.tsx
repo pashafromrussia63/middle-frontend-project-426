@@ -10,6 +10,8 @@ import { HomePage } from "./pages/HomePage";
 import { CatalogPage } from "./pages/CatalogPage";
 import { ProductPage } from "./pages/ProductPage";
 import { CartPage } from "./pages/CartPage";
+import { CheckoutPage } from "./pages/CheckoutPage";
+import { OrderSuccessPage } from "./pages/OrderSuccessPage";
 
 function Nav() {
     const { user, signout } = useAuth();
@@ -66,6 +68,8 @@ export function App() {
             <Route path="/catalog" element={<CatalogPage />} />
             <Route path="/product/:slug" element={<ProductPage />} />
             <Route path="/cart" element={<CartPage />} />
+            <Route path="/checkout" element={<RequireAuth><CheckoutPage /></RequireAuth>} />
+            <Route path="/order-success/:id" element={<RequireAuth><OrderSuccessPage /></RequireAuth>} />
             <Route path="/signup" element={<SignupPage />} />
             <Route path="/signin" element={<SigninPage />} />
             <Route path="/account" element={<RequireAuth><AccountPage /></RequireAuth>} />

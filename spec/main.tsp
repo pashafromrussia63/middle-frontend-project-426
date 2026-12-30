@@ -97,6 +97,53 @@ model PromoBlockList {
   items: PromoBlock[];
 }
 
+model OrderLineInput {
+  productId: int32;
+  quantity: int32;
+}
+
+model OrderInput {
+  deliveryMethod: "delivery" | "pickup";
+  recipientName: string;
+  phone: string;
+  address?: string;
+  items: OrderLineInput[];
+}
+
+model OrderLine {
+  productId: int32;
+  name: string;
+  price: int32;
+  quantity: int32;
+}
+
+model Order {
+  id: string;
+  status: "paid";
+  deliveryMethod: "delivery" | "pickup";
+  recipientName: string;
+  phone: string;
+  address?: string;
+  total: int32;
+  createdAt: utcDateTime;
+  lines: OrderLine[];
+}
+
+model OrderList {
+  items: Order[];
+}
+
+model OrderProblem {
+  productId: int32;
+  reason: string;
+}
+
+model OrderError {
+  code: "order_rejected";
+  message: string;
+  problems: OrderProblem[];
+}
+
 @route("/api/health")
 @get
 op health(): HealthResponse | ErrorResponse;
@@ -105,15 +152,11 @@ op health(): HealthResponse | ErrorResponse;
 namespace Auth {
   @route("/signup")
   @post
-  op signup(
-    @body body: SignupRequest,
-  ): AuthResponse | ValidationError | ConflictError | ErrorResponse;
+  op signup(@body body: SignupRequest): AuthResponse | ValidationError | ConflictError | ErrorResponse;
 
   @route("/signin")
   @post
-  op signin(
-    @body body: SigninRequest,
-  ): AuthResponse | ValidationError | UnauthorizedError | ErrorResponse;
+  op signin(@body body: SigninRequest): AuthResponse | ValidationError | UnauthorizedError | ErrorResponse;
 
   @route("/signout")
   @post
@@ -127,3 +170,20 @@ namespace Auth {
 @route("/api/promo-blocks")
 @get
 op promoBlocks(): PromoBlockList | ErrorResponse;
+
+@route("/api/orders")
+namespace Orders {
+  @route("/")
+  @post
+  op create(
+    @body body: OrderInput,
+  ): Order | ValidationError | UnauthorizedError | ConflictError | ErrorResponse;
+
+  @route("/")
+  @get
+  op list(): OrderList | UnauthorizedError | ErrorResponse;
+
+  @route("/{id}")
+  @get
+  op get(@path id: string): Order | UnauthorizedError | ErrorResponse;
+}
