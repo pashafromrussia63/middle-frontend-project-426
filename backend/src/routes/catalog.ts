@@ -1,6 +1,6 @@
 import type { FastifyInstance } from "fastify";
 import { pool } from "../db.js";
-import { CatalogQuery } from "../schemas.js";
+import { CatalogQuery } from "../schemas-query.js";
 
 interface ProductRow {
   id: string;
