@@ -24,6 +24,14 @@ async function goToCheckout(page: Page) {
     await expect(page.getByTestId("checkout-form")).toBeVisible();
 }
 
+async function productBySlug(page: Page, slug: string): Promise<{ id: number; price: number; available: boolean }> {
+    const res = await page.request.get("/api/products");
+    const list = (await res.json()) as { id: number; slug: string; price: number; available: boolean }[];
+    const p = list.find((x) => x.slug === slug);
+    if (!p) throw new Error(`product ${slug} not found`);
+    return p;
+}
+
 test("неавторизованный пользователь не может оформить заказ", async ({ page }) => {
     await page.goto("/product/cpu-2");
     await page.getByTestId("product-add-to-cart").click();
@@ -52,20 +60,20 @@ test("пустую корзину оформить нельзя", async ({ page 
 
 test("итоговая сумма заказа считается по актуальным ценам, не по клиентским", async ({ page }) => {
     await signup(page, uniqueEmail());
-    await addToCart(page, "cpu-2");
-    const cookieRes = await page.request.post("/api/orders", {
+    const product = await productBySlug(page, "cpu-2");
+    const res = await page.request.post("/api/orders", {
         data: {
         deliveryMethod: "pickup",
         recipientName: "Ivan",
         phone: "+79991234567",
-        items: [{ productId: 65, quantity: 2 }],
+        items: [{ productId: product.id, quantity: 2 }],
         total: 1,
         },
     });
-    expect(cookieRes.status()).toBe(201);
-    const order = await cookieRes.json();
-    expect(order.total).toBe(23000);
-});
+    expect(res.status()).toBe(201);
+    const order = await res.json();
+    expect(order.total).toBe(product.price * 2);
+    });
 
 test("адрес обязателен при доставке, при самовывозе не запрашивается", async ({ page }) => {
     await signup(page, uniqueEmail());
@@ -77,36 +85,40 @@ test("адрес обязателен при доставке, при самов
     await expect(page.getByTestId("checkout-address")).toHaveCount(0);
 });
 
-test("заказ с недоступным товаром отклоняется целиком", async ({ page }) => {
+test("заказ с недоступным товаром отклоняется целиком с 409", async ({ page }) => {
     await signup(page, uniqueEmail());
+    const available = await productBySlug(page, "cpu-2");
+    const unavailable = await productBySlug(page, "cpu-5");
+    expect(unavailable.available).toBe(false);
     const res = await page.request.post("/api/orders", {
-      data: {
+        data: {
         deliveryMethod: "pickup",
         recipientName: "Ivan",
         phone: "+79991234567",
         items: [
-          { productId: 65, quantity: 1 },
-          { productId: 68, quantity: 1 },
+            { productId: available.id, quantity: 1 },
+            { productId: unavailable.id, quantity: 1 },
         ],
-      },
+        },
     });
     expect(res.status()).toBe(409);
     const body = await res.json();
     expect(body.code).toBe("order_rejected");
     expect(Array.isArray(body.problems)).toBe(true);
-    expect(body.problems.some((p: { productId: number }) => p.productId === 68)).toBe(true);
+    expect(body.problems.some((p: { productId: number }) => p.productId === unavailable.id)).toBe(true);
 });
 
 test("в личном кабинете видны только свои заказы", async ({ browser }) => {
     const ctxA = await browser.newContext();
     const pageA = await ctxA.newPage();
     await signup(pageA, uniqueEmail("a"));
+    const product = await productBySlug(pageA, "cpu-2");
     await pageA.request.post("/api/orders", {
         data: {
         deliveryMethod: "pickup",
         recipientName: "A",
         phone: "+70000000001",
-        items: [{ productId: 65, quantity: 1 }],
+        items: [{ productId: product.id, quantity: 1 }],
         },
     });
     await pageA.goto("/account");
@@ -125,19 +137,20 @@ test("в личном кабинете видны только свои зака
 
 test("открытый заказ показывает состав, количество, цены и итог", async ({ page }) => {
     await signup(page, uniqueEmail());
+    const product = await productBySlug(page, "cpu-2");
     await page.request.post("/api/orders", {
         data: {
         deliveryMethod: "pickup",
         recipientName: "Ivan",
         phone: "+79991234567",
-        items: [{ productId: 65, quantity: 2 }],
+        items: [{ productId: product.id, quantity: 2 }],
         },
     });
     await page.goto("/account");
     await expect(page.getByTestId("account-order-item")).toHaveCount(1);
     await expect(page.getByTestId("account-order-line")).toHaveCount(1);
     await expect(page.getByTestId("account-order-line-qty")).toHaveText("2");
-    await expect(page.getByTestId("account-order-line-price")).toHaveText("11500");
-    await expect(page.getByTestId("order-total")).toContainText("23000");
+    await expect(page.getByTestId("account-order-line-price")).toHaveText(String(product.price));
+    await expect(page.getByTestId("order-total")).toContainText(String(product.price * 2));
     await expect(page.getByTestId("order-status")).toHaveAttribute("data-status", "paid");
 });
