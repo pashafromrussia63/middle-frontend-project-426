@@ -18,7 +18,6 @@ RUN rm -rf node_modules/.bin/tsc node_modules/.bin/tsx node_modules/.bin/vite \
 
 FROM node:20-alpine
 WORKDIR /app
-ENV NODE_ENV=production
 
 COPY --from=build /app/package.json ./
 COPY --from=build /app/backend/package.json backend/
