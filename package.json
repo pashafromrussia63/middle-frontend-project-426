@@ -12,6 +12,9 @@
         "spec:schemas": "openapi-zod-client openapi.yaml -o backend/src/schemas.ts",
         "spec": "npm run spec:build && npm run spec:types && npm run spec:schemas"
     },
+    "dependencies": {
+        "@zodios/core": "^10.9.6"
+    },
     "devDependencies": {
         "@playwright/test": "^1.48.0",
         "@typespec/compiler": "^1.19.0",
